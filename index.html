@@ -2,14 +2,14 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Все графики: 49.33 и 49.34</title>
+    <title>Все графики: 49.33 и 49.34 (с точками)</title>
     <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
     <style>
         body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; }
         h1 { text-align: center; color: #333; }
         .grid-container {
             display: grid;
-            grid-template-columns: 1fr 1fr; /* Два графика в ряд */
+            grid-template-columns: 1fr 1fr;
             gap: 20px;
             max-width: 1200px;
             margin: 0 auto;
@@ -25,7 +25,7 @@
 </head>
 <body>
 
-    <h1>Графики к заданиям 49.33 и 49.34</h1>
+    <h1>Графики к заданиям 49.33 и 49.34 (с точками пересечения)</h1>
 
     <div class="grid-container">
         <div class="graph-box"><div id="div_33a" class="graph-div"></div></div>
@@ -35,8 +35,8 @@
     </div>
 
     <script>
-        // Общие настройки для всех графиков
         const layoutConfig = { hovermode: 'closest', margin: { l: 40, r: 20, t: 40, b: 40 } };
+        const markerStyle = { color: 'black', size: 10, symbol: 'circle' }; // Стиль для наших точек
 
         // ==========================================
         // 1. Задание 49.33 а
@@ -47,10 +47,20 @@
             y_curve_33a.push(Math.pow(x, 3));
             y_tan_33a.push(3 * x - 2);
         }
+        
+        let points_33a = {
+            x: [0, 0, 1], 
+            y: [0, -2, 1], 
+            mode: 'markers', 
+            name: 'Ключевые точки', 
+            marker: markerStyle
+        };
+
         Plotly.newPlot('div_33a', [
             { x: x_33a, y: y_curve_33a, mode: 'lines', name: 'y = x³', line: {color: 'blue'} },
             { x: x_33a, y: y_tan_33a, mode: 'lines', name: 'Кас. y = 3x - 2', line: {color: 'red', dash: 'dash'} },
-            { x: [0, 0], y: [-3, 3], mode: 'lines', name: 'Ось Y (x=0)', line: {color: 'green', dash: 'dot'} }
+            { x: [0, 0], y: [-3, 3], mode: 'lines', name: 'Ось Y (x=0)', line: {color: 'green', dash: 'dot'} },
+            points_33a // Добавили точки
         ], { ...layoutConfig, title: '49.33 a', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
 
         // ==========================================
@@ -63,10 +73,20 @@
             y_tan1_33b.push(0);
             y_tan2_33b.push(3 * x - 2);
         }
+
+        let points_33b = {
+            x: [0, 2/3, 1], 
+            y: [0, 0, 1], 
+            mode: 'markers', 
+            name: 'Ключевые точки', 
+            marker: markerStyle
+        };
+
         Plotly.newPlot('div_33b', [
             { x: x_33b, y: y_curve_33b, mode: 'lines', name: 'y = x³', line: {color: 'blue'} },
             { x: x_33b, y: y_tan1_33b, mode: 'lines', name: 'Кас. y = 0', line: {color: 'green', dash: 'dash'} },
-            { x: x_33b, y: y_tan2_33b, mode: 'lines', name: 'Кас. y = 3x - 2', line: {color: 'red', dash: 'dash'} }
+            { x: x_33b, y: y_tan2_33b, mode: 'lines', name: 'Кас. y = 3x - 2', line: {color: 'red', dash: 'dash'} },
+            points_33b // Добавили точки
         ], { ...layoutConfig, title: '49.33 б', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
 
         // ==========================================
@@ -78,9 +98,19 @@
             y_curve_34a.push(Math.pow(x, 3) - 6 * Math.pow(x, 2) + 9 * x + 1);
             y_tan_34a.push(1);
         }
+
+        let points_34a = {
+            x: [0, 3], 
+            y: [1, 1], 
+            mode: 'markers', 
+            name: 'Точки пересечения', 
+            marker: markerStyle
+        };
+
         Plotly.newPlot('div_34a', [
             { x: x_34a, y: y_curve_34a, mode: 'lines', name: 'y = x³ - 6x² + 9x + 1', line: {color: 'blue'} },
-            { x: x_34a, y: y_tan_34a, mode: 'lines', name: 'Кас. y = 1', line: {color: 'red', dash: 'dash'} }
+            { x: x_34a, y: y_tan_34a, mode: 'lines', name: 'Кас. y = 1', line: {color: 'red', dash: 'dash'} },
+            points_34a // Добавили точки
         ], { ...layoutConfig, title: '49.34 a', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
 
         // ==========================================
@@ -92,9 +122,19 @@
             y_curve_34b.push(Math.pow(x, 3) - 3 * x);
             y_tan_34b.push(2);
         }
+
+        let points_34b = {
+            x: [-1, 2], 
+            y: [2, 2], 
+            mode: 'markers', 
+            name: 'Точки пересечения', 
+            marker: markerStyle
+        };
+
         Plotly.newPlot('div_34b', [
             { x: x_34b, y: y_curve_34b, mode: 'lines', name: 'y = x³ - 3x', line: {color: 'blue'} },
-            { x: x_34b, y: y_tan_34b, mode: 'lines', name: 'Кас. y = 2', line: {color: 'red', dash: 'dash'} }
+            { x: x_34b, y: y_tan_34b, mode: 'lines', name: 'Кас. y = 2', line: {color: 'red', dash: 'dash'} },
+            points_34b // Добавили точки
         ], { ...layoutConfig, title: '49.34 б', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
 
     </script>
