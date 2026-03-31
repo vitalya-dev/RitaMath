@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все графики: 49.33 и 49.34</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Два графика в ряд */
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .graph-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .graph-div { width: 100%; height: 400px; }
+    </style>
+</head>
+<body>
+
+    <h1>Графики к заданиям 49.33 и 49.34</h1>
+
+    <div class="grid-container">
+        <div class="graph-box"><div id="div_33a" class="graph-div"></div></div>
+        <div class="graph-box"><div id="div_33b" class="graph-div"></div></div>
+        <div class="graph-box"><div id="div_34a" class="graph-div"></div></div>
+        <div class="graph-box"><div id="div_34b" class="graph-div"></div></div>
+    </div>
+
+    <script>
+        // Общие настройки для всех графиков
+        const layoutConfig = { hovermode: 'closest', margin: { l: 40, r: 20, t: 40, b: 40 } };
+
+        // ==========================================
+        // 1. Задание 49.33 а
+        // ==========================================
+        let x_33a = [], y_curve_33a = [], y_tan_33a = [];
+        for (let x = -0.5; x <= 1.5; x += 0.01) {
+            x_33a.push(x);
+            y_curve_33a.push(Math.pow(x, 3));
+            y_tan_33a.push(3 * x - 2);
+        }
+        Plotly.newPlot('div_33a', [
+            { x: x_33a, y: y_curve_33a, mode: 'lines', name: 'y = x³', line: {color: 'blue'} },
+            { x: x_33a, y: y_tan_33a, mode: 'lines', name: 'Кас. y = 3x - 2', line: {color: 'red', dash: 'dash'} },
+            { x: [0, 0], y: [-3, 3], mode: 'lines', name: 'Ось Y (x=0)', line: {color: 'green', dash: 'dot'} }
+        ], { ...layoutConfig, title: '49.33 a', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
+
+        // ==========================================
+        // 2. Задание 49.33 б
+        // ==========================================
+        let x_33b = [], y_curve_33b = [], y_tan1_33b = [], y_tan2_33b = [];
+        for (let x = -0.5; x <= 1.5; x += 0.01) {
+            x_33b.push(x);
+            y_curve_33b.push(Math.pow(x, 3));
+            y_tan1_33b.push(0);
+            y_tan2_33b.push(3 * x - 2);
+        }
+        Plotly.newPlot('div_33b', [
+            { x: x_33b, y: y_curve_33b, mode: 'lines', name: 'y = x³', line: {color: 'blue'} },
+            { x: x_33b, y: y_tan1_33b, mode: 'lines', name: 'Кас. y = 0', line: {color: 'green', dash: 'dash'} },
+            { x: x_33b, y: y_tan2_33b, mode: 'lines', name: 'Кас. y = 3x - 2', line: {color: 'red', dash: 'dash'} }
+        ], { ...layoutConfig, title: '49.33 б', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
+
+        // ==========================================
+        // 3. Задание 49.34 а
+        // ==========================================
+        let x_34a = [], y_curve_34a = [], y_tan_34a = [];
+        for (let x = -0.5; x <= 3.5; x += 0.01) {
+            x_34a.push(x);
+            y_curve_34a.push(Math.pow(x, 3) - 6 * Math.pow(x, 2) + 9 * x + 1);
+            y_tan_34a.push(1);
+        }
+        Plotly.newPlot('div_34a', [
+            { x: x_34a, y: y_curve_34a, mode: 'lines', name: 'y = x³ - 6x² + 9x + 1', line: {color: 'blue'} },
+            { x: x_34a, y: y_tan_34a, mode: 'lines', name: 'Кас. y = 1', line: {color: 'red', dash: 'dash'} }
+        ], { ...layoutConfig, title: '49.34 a', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
+
+        // ==========================================
+        // 4. Задание 49.34 б
+        // ==========================================
+        let x_34b = [], y_curve_34b = [], y_tan_34b = [];
+        for (let x = -2.0; x <= 2.5; x += 0.01) {
+            x_34b.push(x);
+            y_curve_34b.push(Math.pow(x, 3) - 3 * x);
+            y_tan_34b.push(2);
+        }
+        Plotly.newPlot('div_34b', [
+            { x: x_34b, y: y_curve_34b, mode: 'lines', name: 'y = x³ - 3x', line: {color: 'blue'} },
+            { x: x_34b, y: y_tan_34b, mode: 'lines', name: 'Кас. y = 2', line: {color: 'red', dash: 'dash'} }
+        ], { ...layoutConfig, title: '49.34 б', xaxis: {zeroline: true}, yaxis: {zeroline: true} });
+
+    </script>
+</body>
+</html>
